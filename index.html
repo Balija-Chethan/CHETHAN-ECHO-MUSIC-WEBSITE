@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CHETHAN ECHO - Elite Sound Streaming</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Custom CSS Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Custom Glowing Neon Cursor -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+
+  <!-- Mouse Tracking Glowing Spotlight -->
+  <div id="mouse-glow" class="mouse-glow"></div>
+
+  <!-- Immersive Floating Background Blobs -->
+  <div class="bg-blobs">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Splash / Loading Intro Screen -->
+  <div id="splash-screen" class="splash-screen">
+    <div class="splash-content">
+      <div class="splash-logo-container">
+        <!-- Live equalizer bar animation -->
+        <div class="splash-waves">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <h1 class="splash-title">CHETHAN <span>ECHO</span></h1>
+      </div>
+      <p class="splash-subtitle">Elite Audio Experience</p>
+      <div class="splash-loader">
+        <div class="loader-bar"></div>
+      </div>
+      <div class="splash-status" id="splash-status">Loading Sound Libraries...</div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Now Playing Immersive Overlay -->
+  <div id="fullscreen-player" class="fullscreen-player hidden">
+    <!-- Blurry Ambient Background Gradient Canvas -->
+    <div class="fullscreen-blur-bg" id="fullscreen-blur-bg"></div>
+    <!-- Floating Space Particles Canvas -->
+    <canvas id="fullscreen-particles-canvas" class="fullscreen-particles-canvas"></canvas>
+    
+    <!-- Top actions -->
+    <header class="fullscreen-header">
+      <button class="fullscreen-close-btn" id="fullscreen-close-btn">
+        <i class="fa-solid fa-chevron-down"></i>
+      </button>
+      <div class="fullscreen-header-title">
+        <span>NOW PLAYING</span>
+        <h4 id="fs-header-album">Album Title</h4>
+      </div>
+      <button class="fullscreen-action-btn" id="fs-share-btn">
+        <i class="fa-solid fa-arrow-up-from-bracket"></i>
+      </button>
+    </header>
+
+    <!-- Main Content Split: Left (Vinyl & Art), Right (Lyrics & Visuals) -->
+    <div class="fullscreen-body">
+      <!-- Left: Immersive Art & Vinyl -->
+      <div class="fs-body-left">
+        <div class="fs-vinyl-container">
+          <div class="fs-vinyl-record" id="fs-vinyl-record">
+            <div class="vinyl-center-label">
+              <img src="covers/cover1.jpg" alt="label" id="fs-vinyl-label-art">
+            </div>
+          </div>
+          <div class="fs-album-card-wrapper">
+            <img src="covers/cover1.jpg" alt="Cover" id="fs-album-art" class="fs-album-art">
+          </div>
+        </div>
+
+        <div class="fs-track-info-row">
+          <div class="fs-track-details">
+            <h1 id="fs-song-title">Song Title</h1>
+            <p id="fs-song-artist">Artist Name</p>
+          </div>
+          <div class="fs-track-actions">
+            <button class="fs-action-icon" id="fs-like-btn"><i class="fa-regular fa-heart"></i></button>
+            <button class="fs-action-icon" id="fs-download-btn"><i class="fa-solid fa-circle-down"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Equalizer Waves & Synced Lyrics -->
+      <div class="fs-body-right">
+        <!-- Visualizer Canvas Waveform overlay -->
+        <div class="fs-visualizer-card">
+          <div class="fs-visualizer-header">
+            <span>Visualizer Spectrum</span>
+            <div class="eq-animated-icon" id="fs-eq-icon">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <canvas id="fs-wave-canvas" width="400" height="120"></canvas>
+        </div>
+
+        <!-- Scrollable Lyrics Container -->
+        <div class="fs-lyrics-wrapper custom-scrollbar" id="fs-lyrics-wrapper">
+          <div class="fs-lyrics-container" id="fs-lyrics-container">
+            <!-- Dynamically populated via JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Player Controls -->
+    <footer class="fullscreen-footer">
+      <!-- Progress row -->
+      <div class="fs-progress-container">
+        <span class="fs-time-display" id="fs-time-current">0:00</span>
+        <div class="fs-progress-bar-wrapper" id="fs-progress-bar-wrapper">
+          <div class="fs-progress-bar-bg">
+            <div class="fs-progress-bar-fill" id="fs-progress-bar-fill"></div>
+            <div class="fs-progress-bar-handle" id="fs-progress-bar-handle"></div>
+          </div>
+        </div>
+        <span class="fs-time-display" id="fs-time-duration">0:00</span>
+      </div>
+
+      <!-- Control buttons -->
+      <div class="fs-controls-row">
+        <button class="fs-control-icon" id="fs-control-shuffle"><i class="fa-solid fa-shuffle"></i></button>
+        <button class="fs-control-icon prev" id="fs-control-prev"><i class="fa-solid fa-backward-step"></i></button>
+        <button class="fs-control-icon play-circle ripple-btn" id="fs-control-play"><i class="fa-solid fa-play"></i></button>
+        <button class="fs-control-icon next" id="fs-control-next"><i class="fa-solid fa-forward-step"></i></button>
+        <button class="fs-control-icon" id="fs-control-repeat"><i class="fa-solid fa-repeat"></i></button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- App Shell Container -->
+  <div id="app-container" class="app-container hidden">
+    
+    <!-- Sidebar navigation -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo" id="sidebar-logo">
+          <i class="fa-solid fa-wave-square logo-icon"></i>
+          <span>CHETHAN <span class="accent-text">ECHO</span></span>
+        </div>
+        <button id="close-sidebar-btn" class="close-sidebar-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section">
+          <span class="nav-section-title">Menu</span>
+          <a href="#home" class="nav-link active" data-page="home">
+            <i class="fa-solid fa-house"></i> <span>Home</span>
+          </a>
+          <a href="#search" class="nav-link" data-page="search">
+            <i class="fa-solid fa-magnifying-glass"></i> <span>Search</span>
+          </a>
+          <a href="#library" class="nav-link" data-page="library">
+            <i class="fa-solid fa-music"></i> <span>Your Library</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">Discover</span>
+          <a href="#albums" class="nav-link" data-page="albums">
+            <i class="fa-solid fa-compact-disc"></i> <span>Albums</span>
+          </a>
+          <a href="#artists" class="nav-link" data-page="artists">
+            <i class="fa-solid fa-microphone-lines"></i> <span>Artists</span>
+          </a>
+          <a href="#playlists" class="nav-link" data-page="playlists">
+            <i class="fa-solid fa-list-music"></i> <span>Playlists</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">My Music</span>
+          <a href="#liked" class="nav-link" data-page="liked">
+            <i class="fa-solid fa-heart"></i> <span>Liked Songs</span>
+            <span class="badge" id="liked-count-badge">0</span>
+          </a>
+          <a href="#recently" class="nav-link" data-page="recently">
+            <i class="fa-solid fa-clock-rotate-left"></i> <span>Recently Played</span>
+          </a>
+          <a href="#downloads" class="nav-link" data-page="downloads">
+            <i class="fa-solid fa-circle-down"></i> <span>Downloads</span>
+          </a>
+        </div>
+
+        <div class="nav-section">
+          <span class="nav-section-title">System</span>
+          <a href="#settings" class="nav-link" data-page="settings">
+            <i class="fa-solid fa-sliders"></i> <span>Settings</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Sidebar Mini-Player Widget -->
+      <div class="sidebar-footer-widget" id="sidebar-footer-widget">
+        <div class="widget-art-wrapper">
+          <div class="widget-vinyl"></div>
+          <img src="covers/cover1.jpg" alt="Song cover" id="widget-cover">
+        </div>
+        <div class="widget-info">
+          <h4 id="widget-title">Select a Song</h4>
+          <p id="widget-artist">Ready to Stream</p>
+        </div>
+        <button id="widget-play-btn" class="widget-play-btn"><i class="fa-solid fa-play"></i></button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+      
+      <!-- Top Navbar Navigation -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="toggle-sidebar-btn" class="toggle-sidebar-btn">
+            <i class="fa-solid fa-bars-staggered"></i>
+          </button>
+          
+          <!-- Search input box with Suggestions Dropdown list -->
+          <div class="search-wrapper">
+            <div class="search-container">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="global-search-input" placeholder="Search for tracks, artists, albums, or genres..." autocomplete="off">
+              <button id="clear-search-btn" class="clear-search-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            
+            <!-- Suggestion results dropdown -->
+            <div class="search-suggestions-dropdown hidden" id="search-suggestions-dropdown">
+              <!-- Dynamically populated via JS matches -->
+            </div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <!-- Notification Dropdown Toggle -->
+          <div class="topbar-action-item" id="notification-trigger">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notification-badge">3</span>
+            
+            <div class="notification-dropdown dropdown-menu" id="notification-dropdown">
+              <h3 class="dropdown-header">Notifications</h3>
+              <div class="notification-list">
+                <div class="notification-item unread">
+                  <div class="notif-icon"><i class="fa-solid fa-fire accent-text"></i></div>
+                  <div class="notif-content">
+                    <p>New album released by <strong>Retro Wave</strong> - <em>Neon Nights</em>!</p>
+                    <span class="notif-time">2 mins ago</span>
+                  </div>
+                </div>
+                <div class="notification-item unread">
+                  <div class="notif-icon"><i class="fa-solid fa-compact-disc"></i></div>
+                  <div class="notif-content">
+                    <p>Your playlist <strong>Night Drive</strong> has been trending today!</p>
+                    <span class="notif-time">1 hr ago</span>
+                  </div>
+                </div>
+                <div class="notification-item">
+                  <div class="notif-icon"><i class="fa-solid fa-heart text-danger"></i></div>
+                  <div class="notif-content">
+                    <p>You hit 50 Liked Songs! Check out your customized recommended mix.</p>
+                    <span class="notif-time">1 day ago</span>
+                  </div>
+                </div>
+              </div>
+              <div class="dropdown-footer"><a href="#home">Mark all as read</a></div>
+            </div>
+          </div>
+
+          <!-- User Profile Dropdown Toggle -->
+          <div class="user-profile-menu" id="profile-menu-trigger">
+            <div class="profile-avatar">
+              <span class="avatar-initials">CB</span>
+            </div>
+            <span class="profile-name">Chethan Balija</span>
+            <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+            <div class="profile-dropdown dropdown-menu" id="profile-dropdown">
+              <div class="profile-header">
+                <h4>Chethan Balija</h4>
+                <span>Premium Member</span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <a href="#settings" class="profile-dropdown-item"><i class="fa-solid fa-user-gear"></i> Account Settings</a>
+              <a href="#liked" class="profile-dropdown-item"><i class="fa-solid fa-heart"></i> Liked Tracks</a>
+              <a href="#downloads" class="profile-dropdown-item"><i class="fa-solid fa-circle-down"></i> Offline Mode</a>
+              <div class="dropdown-divider"></div>
+              <a href="#" class="profile-dropdown-item text-danger" id="logout-btn"><i class="fa-solid fa-power-off"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Pages Viewports Container -->
+      <div id="pages-container" class="pages-container">
+        
+        <!-- PAGE: HOME -->
+        <section id="page-home" class="app-page active">
+          <!-- Hero Banner -->
+          <div class="hero-banner" id="hero-banner">
+            <div class="hero-bg-overlay"></div>
+            <div class="hero-content">
+              <span class="hero-tag"><i class="fa-solid fa-chart-line"></i> Trending Release</span>
+              <h2 class="hero-title" id="hero-title">Electric Symphony</h2>
+              <p class="hero-desc" id="hero-desc">Experience the cybernetic beats and electric neon melodies of Nova Eclipse's latest chart-topping album.</p>
+              <div class="hero-buttons">
+                <button class="btn btn-primary ripple-btn" id="hero-play-btn">
+                  <i class="fa-solid fa-play"></i> Play Now
+                </button>
+                <button class="btn btn-secondary" id="hero-favorite-btn">
+                  <i class="fa-solid fa-plus"></i> Add to Library
+                </button>
+              </div>
+            </div>
+            <!-- Parallax Glassmorphic Card inside Hero -->
+            <div class="hero-visual">
+              <div class="hero-glass-card">
+                <div class="card-vinyl"></div>
+                <img src="covers/cover1.jpg" alt="Featured Album Art" id="hero-album-art">
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Navigation Genre Filter Pills -->
+          <div class="genre-pills-row custom-scrollbar-horizontal">
+            <button class="genre-pill active" data-genre="All">All Music</button>
+            <button class="genre-pill" data-genre="Lo-Fi">Lo-Fi</button>
+            <button class="genre-pill" data-genre="Synthwave">Synthwave</button>
+            <button class="genre-pill" data-genre="Electronic">Electronic</button>
+            <button class="genre-pill" data-genre="Pop">Pop</button>
+            <button class="genre-pill" data-genre="Chill">Chill</button>
+            <button class="genre-pill" data-genre="Night Drive">Night Drive</button>
+            <button class="genre-pill" data-genre="EDM">EDM</button>
+            <button class="genre-pill" data-genre="Piano">Piano</button>
+            <button class="genre-pill" data-genre="Acoustic">Acoustic</button>
+            <button class="genre-pill" data-genre="Rock">Rock</button>
+            <button class="genre-pill" data-genre="Ambient">Ambient</button>
+          </div>
+
+          <!-- Section: Trending -->
+          <div class="section-container">
+            <div class="section-header">
+              <h3 class="section-title">Trending Tracks</h3>
+              <a href="#search" class="see-all-link">See All</a>
+            </div>
+            <!-- Skeleton layout or actual cards grid -->
+            <div class="cards-grid grid-5" id="trending-tracks-grid">
+              <!-- SKELETON LOADERS DEFAULT -->
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-desc"></div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-desc"></div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-desc"></div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-desc"></div>
+              </div>
+              <div class="skeleton-card">
+                <div class="skeleton-img"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-desc"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Recently Played -->
+          <div class="section-container">
+            <div class="section-header">
+              <h3 class="section-title">Recently Played</h3>
+              <button class="carousel-control-btn prev" id="recently-prev"><i class="fa-solid fa-chevron-left"></i></button>
+              <button class="carousel-control-btn next" id="recently-next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="carousel-track-wrapper">
+              <div class="carousel-track" id="recently-played-carousel">
+                <!-- Dynamically populated via JS -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Dynamic Recommendations (based on history) -->
+          <div class="section-container" id="recommendations-section">
+            <div class="section-header">
+              <h3 class="section-title">Recommended For You</h3>
+              <span class="recommendations-tag"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Generated Mix</span>
+            </div>
+            <div class="cards-grid grid-5" id="recommendations-grid">
+              <!-- Dynamically populated via history seeds -->
+            </div>
+          </div>
+
+          <!-- Two Column Layout: Top Charts & Recommended -->
+          <div class="two-column-layout">
+            <!-- Left Column: Curated Picks -->
+            <div class="layout-column">
+              <div class="section-header">
+                <h3 class="section-title">Curated Picks</h3>
+              </div>
+              <div class="recommended-tracks-list" id="recommended-list">
+                <!-- Dynamically populated via JS list (track style) -->
+              </div>
+            </div>
+
+            <!-- Right Column: Top Charts -->
+            <div class="layout-column">
+              <div class="section-header">
+                <h3 class="section-title">Top Charts</h3>
+              </div>
+              <div class="charts-tracks-list" id="charts-list">
+                <!-- Dynamically populated via JS list (numbered ranks) -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Section: Popular Albums -->
+          <div class="section-container">
+            <div class="section-header">
+              <h3 class="section-title">Popular Albums</h3>
+              <a href="#albums" class="see-all-link">See All</a>
+            </div>
+            <div class="cards-grid grid-5" id="popular-albums-grid">
+              <!-- SKELETON LOADERS -->
+              <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-title"></div></div>
+              <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-title"></div></div>
+              <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-title"></div></div>
+              <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-title"></div></div>
+              <div class="skeleton-card"><div class="skeleton-img"></div><div class="skeleton-title"></div></div>
+            </div>
+          </div>
+
+          <!-- Section: Popular Artists -->
+          <div class="section-container">
+            <div class="section-header">
+              <h3 class="section-title">Popular Artists</h3>
+              <a href="#artists" class="see-all-link">See All</a>
+            </div>
+            <div class="cards-grid grid-5 circle-cards" id="popular-artists-grid">
+              <!-- SKELETON LOADERS -->
+              <div class="skeleton-card circle"><div class="skeleton-img circle"></div><div class="skeleton-title"></div></div>
+              <div class="skeleton-card circle"><div class="skeleton-img circle"></div><div class="skeleton-title"></div></div>
+              <div class="skeleton-card circle"><div class="skeleton-img circle"></div><div class="skeleton-title"></div></div>
+              <div class="skeleton-card circle"><div class="skeleton-img circle"></div><div class="skeleton-title"></div></div>
+              <div class="skeleton-card circle"><div class="skeleton-img circle"></div><div class="skeleton-title"></div></div>
+            </div>
+          </div>
+
+          <!-- Section: Curated Playlists -->
+          <div class="section-container">
+            <div class="section-header">
+              <h3 class="section-title">Curated Playlists</h3>
+              <a href="#playlists" class="see-all-link">See All</a>
+            </div>
+            <div class="cards-grid grid-5" id="curated-playlists-grid">
+              <!-- Dynamically populated via JS -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: SEARCH -->
+        <section id="page-search" class="app-page">
+          <div class="search-page-header">
+            <h2>Find Your Vibe</h2>
+            <p>Type keywords in the search bar above or choose a genre category below.</p>
+          </div>
+
+          <div id="search-results-section" class="search-results-section hidden">
+            <div class="section-header">
+              <h3 class="section-title" id="search-query-title">Search Results</h3>
+              <span id="search-results-count" class="badge">0 results</span>
+            </div>
+
+            <!-- Top Result + Songs Row -->
+            <div class="search-results-layout">
+              <!-- Top Result Card -->
+              <div class="top-result-col">
+                <h4>Top Result</h4>
+                <div class="top-result-card" id="search-top-result-card">
+                  <!-- Dynamically populated via JS -->
+                </div>
+              </div>
+
+              <!-- Matching Songs list -->
+              <div class="songs-result-col">
+                <h4>Songs</h4>
+                <div class="tracklist-container" id="search-songs-results">
+                  <!-- Dynamically populated via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Matching Playlists/Albums/Artists -->
+            <div class="section-container" id="search-artists-section">
+              <h4 class="section-subtitle">Artists</h4>
+              <div class="cards-grid grid-5 circle-cards" id="search-artists-results"></div>
+            </div>
+
+            <div class="section-container" id="search-albums-section">
+              <h4 class="section-subtitle">Albums</h4>
+              <div class="cards-grid grid-5" id="search-albums-results"></div>
+            </div>
+
+            <div class="section-container" id="search-playlists-section">
+              <h4 class="section-subtitle">Playlists</h4>
+              <div class="cards-grid grid-5" id="search-playlists-results"></div>
+            </div>
+          </div>
+
+          <div id="search-genres-explore">
+            <div class="section-header">
+              <h3 class="section-title">Browse All Genres</h3>
+            </div>
+            <div class="genres-grid" id="explore-genres-grid">
+              <!-- Colored gradient genre tiles -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: LIBRARY -->
+        <section id="page-library" class="app-page">
+          <div class="library-header">
+            <h2>Your Library</h2>
+            <div class="library-tabs">
+              <button class="library-tab active" data-tab="all">All</button>
+              <button class="library-tab" data-tab="playlists">Playlists</button>
+              <button class="library-tab" data-tab="albums">Albums</button>
+              <button class="library-tab" data-tab="artists">Artists</button>
+            </div>
+          </div>
+
+          <div class="library-content">
+            <div class="cards-grid grid-5" id="library-grid">
+              <!-- Combination of Liked Songs playlist, custom playlists, followed artists, saved albums -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: ALBUMS -->
+        <section id="page-albums" class="app-page">
+          <div class="page-heading-container">
+            <h2>Popular Albums</h2>
+            <p>Dive into high-fidelity compilation records and original productions.</p>
+          </div>
+          <div class="cards-grid grid-5" id="albums-page-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- PAGE: ARTISTS -->
+        <section id="page-artists" class="app-page">
+          <div class="page-heading-container">
+            <h2>Featured Artists</h2>
+            <p>Meet the musicians bringing CHETHAN ECHO to life.</p>
+          </div>
+          <div class="cards-grid grid-5 circle-cards" id="artists-page-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- PAGE: PLAYLISTS -->
+        <section id="page-playlists" class="app-page">
+          <div class="page-heading-container">
+            <h2>Curated Playlists</h2>
+            <p>Every mood, every moment. Curated for your ultimate listening experience.</p>
+          </div>
+          <div class="cards-grid grid-5" id="playlists-page-grid">
+            <!-- Dynamically populated -->
+          </div>
+        </section>
+
+        <!-- PAGE: LIKED SONGS -->
+        <section id="page-liked" class="app-page">
+          <div class="details-banner liked-songs-banner">
+            <div class="banner-overlay"></div>
+            <div class="banner-content">
+              <div class="banner-cover liked-heart-cover">
+                <i class="fa-solid fa-heart"></i>
+              </div>
+              <div class="banner-text">
+                <span class="banner-type">Playlist</span>
+                <h1 class="banner-title">Liked Songs</h1>
+                <p class="banner-desc">Your personal music sanctuary. Everything you've favorited on CHETHAN ECHO.</p>
+                <div class="banner-stats" id="liked-stats">0 songs • 0 minutes</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="details-actions">
+            <button class="btn btn-primary play-all-btn" id="liked-play-all-btn">
+              <i class="fa-solid fa-play"></i> Play
+            </button>
+            <button class="details-circle-action-btn" id="liked-shuffle-btn"><i class="fa-solid fa-shuffle"></i></button>
+          </div>
+
+          <div class="tracklist-container">
+            <div class="tracklist-header">
+              <span class="track-number-header">#</span>
+              <span class="track-title-header">Title</span>
+              <span class="track-album-header">Album</span>
+              <span class="track-date-header">Genre</span>
+              <span class="track-duration-header"><i class="fa-regular fa-clock"></i></span>
+            </div>
+            <div class="tracklist-body" id="liked-tracks-body">
+              <!-- Liked tracks list items -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: RECENTLY PLAYED -->
+        <section id="page-recently" class="app-page">
+          <div class="page-heading-container">
+            <h2>Recently Played History</h2>
+            <p>Relive your listening journey. Tracked locally.</p>
+          </div>
+          <div class="tracklist-container">
+            <div class="tracklist-header">
+              <span class="track-number-header">#</span>
+              <span class="track-title-header">Title</span>
+              <span class="track-album-header">Album</span>
+              <span class="track-date-header">Genre</span>
+              <span class="track-duration-header"><i class="fa-regular fa-clock"></i></span>
+            </div>
+            <div class="tracklist-body" id="recently-tracks-body">
+              <!-- Recently played tracks list items -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: DOWNLOADS -->
+        <section id="page-downloads" class="app-page">
+          <div class="downloads-header-wrapper">
+            <div class="page-heading-container">
+              <h2>Downloads</h2>
+              <p>Listen offline. Songs downloaded here can be played even if network assets fail.</p>
+            </div>
+            <span class="offline-badge"><i class="fa-solid fa-wifi-slash"></i> Offline Engine Active</span>
+          </div>
+
+          <div class="tracklist-container">
+            <div class="tracklist-header">
+              <span class="track-number-header">#</span>
+              <span class="track-title-header">Title</span>
+              <span class="track-album-header">Album</span>
+              <span class="track-date-header">Genre</span>
+              <span class="track-duration-header"><i class="fa-regular fa-clock"></i></span>
+            </div>
+            <div class="tracklist-body" id="downloads-tracks-body">
+              <!-- Downloaded songs list items -->
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: SETTINGS -->
+        <section id="page-settings" class="app-page">
+          <h2>Settings</h2>
+          
+          <div class="settings-sections">
+            <!-- Theme customizations -->
+            <div class="settings-card">
+              <h3 class="settings-card-title"><i class="fa-solid fa-palette"></i> Custom Branding</h3>
+              <p>Select your favorite accent glow color to personalize CHETHAN ECHO.</p>
+              <div class="theme-accent-selectors">
+                <button class="accent-selector active" data-color="#1DB954" style="background-color: #1DB954;"></button>
+                <button class="accent-selector" data-color="#00e5ff" style="background-color: #00e5ff;"></button>
+                <button class="accent-selector" data-color="#ff007f" style="background-color: #ff007f;"></button>
+                <button class="accent-selector" data-color="#9d4edd" style="background-color: #9d4edd;"></button>
+                <button class="accent-selector" data-color="#ff7b00" style="background-color: #ff7b00;"></button>
+              </div>
+            </div>
+
+            <!-- Audio settings / Equalizer -->
+            <div class="settings-card">
+              <h3 class="settings-card-title"><i class="fa-solid fa-sliders"></i> High-Fi Audio Equalizer</h3>
+              <p>Adjust audio characteristics. Synced dynamically to the output filters.</p>
+              
+              <div class="eq-control-panel">
+                <div class="eq-presets">
+                  <span class="eq-label">Preset:</span>
+                  <select id="eq-preset-select" class="settings-select">
+                    <option value="flat">Flat (Default)</option>
+                    <option value="bass">Bass Booster</option>
+                    <option value="treble">Treble Booster</option>
+                    <option value="lofi">Lo-Fi Warmth</option>
+                    <option value="acoustic">Acoustic Clarity</option>
+                    <option value="rock">Vibrant Rock</option>
+                  </select>
+                </div>
+                
+                <div class="eq-sliders-row">
+                  <div class="eq-slider-col">
+                    <div class="eq-slider-track">
+                      <input type="range" class="eq-slider" id="eq-band-60" min="-12" max="12" value="0" step="1" orient="vertical">
+                    </div>
+                    <span class="eq-band-label">60Hz</span>
+                  </div>
+                  <div class="eq-slider-col">
+                    <div class="eq-slider-track">
+                      <input type="range" class="eq-slider" id="eq-band-230" min="-12" max="12" value="0" step="1" orient="vertical">
+                    </div>
+                    <span class="eq-band-label">230Hz</span>
+                  </div>
+                  <div class="eq-slider-col">
+                    <div class="eq-slider-track">
+                      <input type="range" class="eq-slider" id="eq-band-910" min="-12" max="12" value="0" step="1" orient="vertical">
+                    </div>
+                    <span class="eq-band-label">910Hz</span>
+                  </div>
+                  <div class="eq-slider-col">
+                    <div class="eq-slider-track">
+                      <input type="range" class="eq-slider" id="eq-band-4k" min="-12" max="12" value="0" step="1" orient="vertical">
+                    </div>
+                    <span class="eq-band-label">4kHz</span>
+                  </div>
+                  <div class="eq-slider-col">
+                    <div class="eq-slider-track">
+                      <input type="range" class="eq-slider" id="eq-band-14k" min="-12" max="12" value="0" step="1" orient="vertical">
+                    </div>
+                    <span class="eq-band-label">14kHz</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Engine Mode / Web Audio Synth -->
+            <div class="settings-card">
+              <h3 class="settings-card-title"><i class="fa-solid fa-wave-sine"></i> Procedural Audio Generator</h3>
+              <p>Configure fallback synthesized audio. Plays unique music matching the track's genre when local files are missing.</p>
+              <div class="setting-row">
+                <span>Play Procedural Synth Music:</span>
+                <label class="switch">
+                  <input type="checkbox" id="settings-synth-fallback" checked>
+                  <span class="slider round"></span>
+                </label>
+              </div>
+              <div class="setting-row">
+                <span>Synthesis Quality:</span>
+                <select id="settings-synth-quality" class="settings-select">
+                  <option value="high">Stereo Polyphonic Synth (High Quality)</option>
+                  <option value="standard">Monophonic Synth (Low CPU)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Keyboard shortcuts panel -->
+            <div class="settings-card">
+              <h3 class="settings-card-title"><i class="fa-solid fa-keyboard"></i> Keyboard Shortcuts</h3>
+              <div class="shortcuts-grid">
+                <div class="shortcut-item"><span>Spacebar</span> <span>Play / Pause</span></div>
+                <div class="shortcut-item"><span>Left Arrow</span> <span>Previous Track</span></div>
+                <div class="shortcut-item"><span>Right Arrow</span> <span>Next Track</span></div>
+                <div class="shortcut-item"><span>Up Arrow</span> <span>Volume +5%</span></div>
+                <div class="shortcut-item"><span>Down Arrow</span> <span>Volume -5%</span></div>
+                <div class="shortcut-item"><span>L Key</span> <span>Like / Unlike Song</span></div>
+                <div class="shortcut-item"><span>M Key</span> <span>Mute / Unmute</span></div>
+                <div class="shortcut-item"><span>Q Key</span> <span>Toggle Queue Sidebar</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE: ARTIST DETAIL -->
+        <section id="page-artist-detail" class="app-page">
+          <!-- Dynamically populated via JS structure -->
+          <div id="artist-detail-content"></div>
+        </section>
+
+        <!-- PAGE: ALBUM DETAIL -->
+        <section id="page-album-detail" class="app-page">
+          <!-- Dynamically populated via JS structure -->
+          <div id="album-detail-content"></div>
+        </section>
+
+        <!-- PAGE: PLAYLIST DETAIL -->
+        <section id="page-playlist-detail" class="app-page">
+          <!-- Dynamically populated via JS structure -->
+          <div id="playlist-detail-content"></div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Right Panels (Queue & Lyrics) -->
+    <aside id="right-panel" class="right-panel">
+      <div class="panel-tabs">
+        <button class="panel-tab active" data-panel="queue">Queue</button>
+        <button class="panel-tab" data-panel="lyrics">Lyrics</button>
+        <button id="close-right-panel-btn" class="close-right-panel-btn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <!-- Content: Queue -->
+      <div id="panel-content-queue" class="panel-content-item active custom-scrollbar">
+        <div class="queue-section-header">
+          <h4>Now Playing</h4>
+        </div>
+        <div class="now-playing-queue-item" id="queue-now-playing">
+          <!-- Active song details -->
+        </div>
+
+        <div class="queue-section-header">
+          <h4>Next In Queue</h4>
+          <button class="clear-queue-btn" id="clear-queue-btn">Clear All</button>
+        </div>
+        <div class="queue-tracks-list" id="queue-tracks-list">
+          <!-- Queue items, support click-to-remove -->
+        </div>
+      </div>
+
+      <!-- Content: Lyrics -->
+      <div id="panel-content-lyrics" class="panel-content-item custom-scrollbar">
+        <div class="lyrics-container" id="lyrics-container">
+          <!-- Live synchronized scrolling lyrics -->
+        </div>
+      </div>
+    </aside>
+
+    <!-- Bottom Audio Fixed Player Bar -->
+    <footer class="player-bar">
+      <!-- Left: Song details -->
+      <div class="player-left" id="player-left-trigger" title="Launch Immersive Full-screen Player">
+        <div class="player-album-art-wrapper">
+          <div class="vinyl-disk" id="player-vinyl-disk"></div>
+          <img src="covers/cover1.jpg" alt="Song Cover" id="player-cover" class="rotating">
+        </div>
+        <div class="player-song-info">
+          <h4 id="player-song-title">Song Title</h4>
+          <p id="player-song-artist">Artist Name</p>
+        </div>
+        <button class="player-action-btn" id="player-like-btn" title="Like Song"><i class="fa-regular fa-heart"></i></button>
+        <button class="player-action-btn" id="player-download-btn" title="Download Song"><i class="fa-solid fa-circle-down"></i></button>
+        <button class="player-action-btn" id="player-share-btn" title="Share Link"><i class="fa-solid fa-share-nodes"></i></button>
+      </div>
+
+      <!-- Center: Playback controls & Progress -->
+      <div class="player-center">
+        <div class="player-controls">
+          <button class="control-btn" id="control-shuffle" title="Shuffle"><i class="fa-solid fa-shuffle"></i></button>
+          <button class="control-btn" id="control-prev" title="Previous"><i class="fa-solid fa-backward-step"></i></button>
+          <button class="control-btn play-btn ripple-btn" id="control-play" title="Play"><i class="fa-solid fa-play"></i></button>
+          <button class="control-btn" id="control-next" title="Next"><i class="fa-solid fa-forward-step"></i></button>
+          <button class="control-btn" id="control-repeat" title="Repeat"><i class="fa-solid fa-repeat"></i></button>
+        </div>
+
+        <div class="player-progress-container">
+          <span class="time-display" id="time-current">0:00</span>
+          <div class="progress-bar-wrapper" id="progress-bar-wrapper">
+            <div class="progress-bar-hover-time" id="progress-hover-time">0:00</div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progress-bar-fill"></div>
+              <div class="progress-bar-handle" id="progress-bar-handle"></div>
+            </div>
+          </div>
+          <span class="time-display" id="time-duration">0:00</span>
+        </div>
+      </div>
+
+      <!-- Right: Extras & Volume & Live Visualizer -->
+      <div class="player-right">
+        <!-- Sleep Timer -->
+        <div class="sleep-timer-container">
+          <button class="player-action-btn" id="sleep-timer-btn" title="Sleep Timer"><i class="fa-solid fa-hourglass-half"></i></button>
+          <div class="sleep-timer-dropdown dropdown-menu" id="sleep-timer-dropdown">
+            <h4 class="dropdown-header">Sleep Timer</h4>
+            <a href="#" class="sleep-timer-option" data-time="0">Off</a>
+            <a href="#" class="sleep-timer-option" data-time="5">5 minutes</a>
+            <a href="#" class="sleep-timer-option" data-time="15">15 minutes</a>
+            <a href="#" class="sleep-timer-option" data-time="30">30 minutes</a>
+            <a href="#" class="sleep-timer-option" data-time="60">60 minutes</a>
+          </div>
+        </div>
+
+        <!-- Fullscreen Launch Button -->
+        <button class="player-action-btn" id="fullscreen-launch-btn" title="Fullscreen Now Playing"><i class="fa-solid fa-expand"></i></button>
+        
+        <!-- Collapsible Queue toggle -->
+        <button class="player-action-btn" id="toggle-lyrics-btn" title="Lyrics & Queue"><i class="fa-solid fa-quote-right"></i></button>
+        
+        <!-- Live Audio Canvas Visualizer -->
+        <div class="player-visualizer-container" id="visualizer-toggle-btn" title="Toggle Visualizer Style">
+          <canvas id="player-visualizer-canvas" width="100" height="40"></canvas>
+        </div>
+
+        <!-- Volume Controller -->
+        <div class="volume-container">
+          <button class="player-action-btn" id="volume-icon-btn" title="Mute"><i class="fa-solid fa-volume-high"></i></button>
+          <div class="volume-slider-wrapper">
+            <input type="range" id="volume-slider" min="0" max="1" value="0.7" step="0.01">
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation Bar -->
+    <nav class="mobile-bottom-nav">
+      <a href="#home" class="mobile-nav-link active" data-page="home">
+        <i class="fa-solid fa-house"></i>
+        <span>Home</span>
+      </a>
+      <a href="#search" class="mobile-nav-link" data-page="search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <span>Search</span>
+      </a>
+      <a href="#library" class="mobile-nav-link" data-page="library">
+        <i class="fa-solid fa-music"></i>
+        <span>Library</span>
+      </a>
+      <a href="#settings" class="mobile-nav-link" data-page="settings">
+        <i class="fa-solid fa-sliders"></i>
+        <span>Settings</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Audio Element Hidden -->
+  <audio id="main-audio-element" crossorigin="anonymous"></audio>
+
+  <!-- Core Javascript File -->
+  <script src="script.js"></script>
+</body>
+</html>
